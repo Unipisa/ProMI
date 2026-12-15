@@ -1,632 +1,503 @@
 <!DOCTYPE html>
-<html lang = "en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <title>Data</title>
-        <link rel="stylesheet" href="style.css">
-        <!-- <script src="lib/d3.js"></script> -->
-    </head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AlphaFold2-predicted protein structures used in the ProMI study.">
+  <title>Data | ProMI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="hero" onclick="location.href='index.html'">
+        <p class="hero-kicker">Computational Biology Workflow</p>
+        <h1>ProMI: Estimating the Impact of Amino Acid Mutations on Protein&ndash;Ligand Affinity</h1>
+        <p class="hero-subtitle">A workflow based on AlphaFold2 structure prediction and molecular dynamics simulation.</p>
+        <div class="hero-meta">
+          <span>University of Pisa</span>
+          <span>AlphaFold2 + MD simulation</span>
+        </div>
+      </div>
 
-    <body>
-        <div id ='introdiv' class ="introdiv" onclick="location.href='index.html'">
-            <h1 class="title" style = "margin-left: 20%; margin-right: 20%;">
-                <br></br>
-                ProMI: A computational workflow for estimation of amino
-                acid mutations impact on protein-ligand affinity based on
-                AlphaFold2 and MD simulation
-            </h1>
-            <h2 class="subtitle" >
-                University of Pisa
-            </h2>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workflow.html">Workflow</a></li>
+          <li><a class="active" href="data.html" aria-current="page">Data</a></li>
+          <li><a href="code.html">Use</a></li>
+          <li><a href="result.html">Results</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <div class="container">
+      <section class="card">
+        <h2 class="page-title">Dataset</h2>
+        <p class="page-lead">AlphaFold2-predicted protein structures used in the ProMI benchmark. Structures are grouped by protein family/case.</p>
+        <p class="dataset-help">Click a structure image to download the corresponding PDB file.</p>
+      </section>
+
+      <section class="dataset-section">
+        <h2>Predicted structures</h2>
+        <p class="dataset-note">Each card shows the wild-type and mutant structures associated with a case in the study.</p>
+        <div class="family-grid">
+        <article class="profamily-card">
+          <h3 class="profamily-title">1nje / 1nja / 1njc</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/1nje/1nje_al.pdb" download title="Download 1nje PDB">
+              <figure>
+                <img src="data/1nje/1nje.jpg" alt="1nje structure" loading="lazy" width="120" height="120">
+                <figcaption>1nje</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/1nje/1nja_al.pdb" download title="Download 1nja PDB">
+              <figure>
+                <img src="data/1nje/1nja.jpg" alt="1nja structure" loading="lazy" width="120" height="120">
+                <figcaption>1nja</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/1nje/1njc_al.pdb" download title="Download 1njc PDB">
+              <figure>
+                <img src="data/1nje/1njc.jpg" alt="1njc structure" loading="lazy" width="120" height="120">
+                <figcaption>1njc</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">1syh / 1syi</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/1syh/1syh_al.pdb" download title="Download 1syh PDB">
+              <figure>
+                <img src="data/1syh/1syh.jpg" alt="1syh structure" loading="lazy" width="120" height="120">
+                <figcaption>1syh</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/1syh/1syi_al.pdb" download title="Download 1syi PDB">
+              <figure>
+                <img src="data/1syh/1syi.jpg" alt="1syi structure" loading="lazy" width="120" height="120">
+                <figcaption>1syi</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">1hk1 / 1hk2</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/1hk1/1hk1_al.pdb" download title="Download 1hk1 PDB">
+              <figure>
+                <img src="data/1hk1/1hk1.jpg" alt="1hk1 structure" loading="lazy" width="120" height="120">
+                <figcaption>1hk1</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/1hk1/1hk2_al.pdb" download title="Download 1hk2 PDB">
+              <figure>
+                <img src="data/1hk1/1hk2.jpg" alt="1hk2 structure" loading="lazy" width="120" height="120">
+                <figcaption>1hk2</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">1oh0 / 1w6y</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/1oh0/1oh0_al.pdb" download title="Download 1oh0 PDB">
+              <figure>
+                <img src="data/1oh0/1oh0.jpg" alt="1oh0 structure" loading="lazy" width="120" height="120">
+                <figcaption>1oh0</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/1oh0/1w6y_al.pdb" download title="Download 1w6y PDB">
+              <figure>
+                <img src="data/1oh0/1w6y.jpg" alt="1w6y structure" loading="lazy" width="120" height="120">
+                <figcaption>1w6y</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">1a4h / 2yge / 2ygf</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/1a4h/1a4h_al.pdb" download title="Download 1a4h PDB">
+              <figure>
+                <img src="data/1a4h/1a4h.jpg" alt="1a4h structure" loading="lazy" width="120" height="120">
+                <figcaption>1a4h</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/1a4h/2yge_al.pdb" download title="Download 2yge PDB">
+              <figure>
+                <img src="data/1a4h/2yge.jpg" alt="2yge structure" loading="lazy" width="120" height="120">
+                <figcaption>2yge</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/1a4h/2ygf_al.pdb" download title="Download 2ygf PDB">
+              <figure>
+                <img src="data/1a4h/2ygf.jpg" alt="1ygf structure" loading="lazy" width="120" height="120">
+                <figcaption>2ygf</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">3ry2 / 3rdo</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/3ry2/3ry2_al.pdb" download title="Download 3ry2 PDB">
+              <figure>
+                <img src="data/3ry2/3ry2.jpg" alt="3ry2 structure" loading="lazy" width="120" height="120">
+                <figcaption>3ry2</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/3ry2/3rdo_al.pdb" download title="Download 3rdo PDB">
+              <figure>
+                <img src="data/3ry2/3rdo.jpg" alt="3rdo structure" loading="lazy" width="120" height="120">
+                <figcaption>3rdo</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">3neo / 3nex</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/3neo/3neo_al.pdb" download title="Download 3neo PDB">
+              <figure>
+                <img src="data/3neo/3neo.jpg" alt="3neo structure" loading="lazy" width="120" height="120">
+                <figcaption>3neo</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/3neo/3nex_al.pdb" download title="Download 3nex PDB">
+              <figure>
+                <img src="data/3neo/3nex.jpg" alt="3nex structure" loading="lazy" width="120" height="120">
+                <figcaption>3nex</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">1k3l / 1ydk</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/1k3l/1k3l_al.pdb" download title="Download 1k3l PDB">
+              <figure>
+                <img src="data/1k3l/1k3l.jpg" alt="1k3l structure" loading="lazy" width="120" height="120">
+                <figcaption>1k3l</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/1k3l/1ydk_al.pdb" download title="Download 1ydk PDB">
+              <figure>
+                <img src="data/1k3l/1ydk.jpg" alt="1ydk structure" loading="lazy" width="120" height="120">
+                <figcaption>1ydk</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">2fr3 / 2g78 / 3cwk</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/2fr3/2fr3_al.pdb" download title="Download 2fr3 PDB">
+              <figure>
+                <img src="data/2fr3/2fr3.jpg" alt="2fr3 structure" loading="lazy" width="120" height="120">
+                <figcaption>2fr3</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/2fr3/2g78_al.pdb" download title="Download 2g78 PDB">
+              <figure>
+                <img src="data/2fr3/2g78.jpg" alt="2g78 structure" loading="lazy" width="120" height="120">
+                <figcaption>2g78</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/2fr3/3cwk_al.pdb" download title="Download 3cwk PDB">
+              <figure>
+                <img src="data/2fr3/3cwk.jpg" alt="3cwk structure" loading="lazy" width="120" height="120">
+                <figcaption>3cwk</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">1e2k / 1e2l</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/1e2k/1e2k_al.pdb" download title="Download 1e2k PDB">
+              <figure>
+                <img src="data/1e2k/1e2k.jpg" alt="1e2k structure" loading="lazy" width="120" height="120">
+                <figcaption>1e2k</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/1e2k/1e2l_al.pdb" download title="Download 1e2l PDB">
+              <figure>
+                <img src="data/1e2k/1e2l.jpg" alt="1e2l structure" loading="lazy" width="120" height="120">
+                <figcaption>1e2l</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">3kgu / 3kgt</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/3kgu/3kgu_al.pdb" download title="Download 3kgu PDB">
+              <figure>
+                <img src="data/3kgu/3kgu.jpg" alt="3kgu structure" loading="lazy" width="120" height="120">
+                <figcaption>3kgu</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/3kgu/3kgt_al.pdb" download title="Download 3kgt PDB">
+              <figure>
+                <img src="data/3kgu/3kgt.jpg" alt="3kgt structure" loading="lazy" width="120" height="120">
+                <figcaption>3kgt</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">1ql7 / 1v2k</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/1ql7/1ql7_al.pdb" download title="Download 1ql7 PDB">
+              <figure>
+                <img src="data/1ql7/1ql7.jpg" alt="1ql7 structure" loading="lazy" width="120" height="120">
+                <figcaption>1ql7</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/1ql7/1v2k_al.pdb" download title="Download 1v2k PDB">
+              <figure>
+                <img src="data/1ql7/1v2k.jpg" alt="1ql7 structure" loading="lazy" width="120" height="120">
+                <figcaption>1v2k</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">2ine / 2isf</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/2ine/2ine.pdb" download title="Download 2ine PDB">
+              <figure>
+                <img src="data/2ine/2ine.jpg" alt="2ine structure" loading="lazy" width="120" height="120">
+                <figcaption>2ine</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/2ine/2isf.pdb" download title="Download 2isf PDB">
+              <figure>
+                <img src="data/2ine/2isf.jpg" alt="2isf structure" loading="lazy" width="120" height="120">
+                <figcaption>2isf</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">1pwm / 2pdy</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/1pwm/1pwm.pdb" download title="Download 1pwm PDB">
+              <figure>
+                <img src="data/1pwm/1pwm.jpg" alt="1pwm structure" loading="lazy" width="120" height="120">
+                <figcaption>1pwm</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/1pwm/2pdy.pdb" download title="Download 2pdy PDB">
+              <figure>
+                <img src="data/1pwm/2pdy.jpg" alt="2pdy structure" loading="lazy" width="120" height="120">
+                <figcaption>2pdy</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">3fre / 3frb</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/3fre/3fre.pdb" download title="Download 3fre PDB">
+              <figure>
+                <img src="data/3fre/3fre.jpg" alt="3fre structure" loading="lazy" width="120" height="120">
+                <figcaption>3fre</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/3fre/3frb.pdb" download title="Download 3frb PDB">
+              <figure>
+                <img src="data/3fre/3frb.jpg" alt="3frb structure" loading="lazy" width="120" height="120">
+                <figcaption>3frb</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">2dor / 1jrb</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/2dor/2dor.pdb" download title="Download 2dor PDB">
+              <figure>
+                <img src="data/2dor/2dor.jpg" alt="2dor structure" loading="lazy" width="120" height="120">
+                <figcaption>2dor</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/2dor/1jrb.pdb" download title="Download 1jrb PDB">
+              <figure>
+                <img src="data/2dor/1jrb.jpg" alt="1jrb structure" loading="lazy" width="120" height="120">
+                <figcaption>1jrb</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">2iki / 3m4h</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/2iki/2iki.pdb" download title="Download 2iki PDB">
+              <figure>
+                <img src="data/2iki/2iki.jpg" alt="2iki structure" loading="lazy" width="120" height="120">
+                <figcaption>2iki</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/2iki/3m4h.pdb" download title="Download 3m4h PDB">
+              <figure>
+                <img src="data/2iki/3m4h.jpg" alt="3m4h structure" loading="lazy" width="120" height="120">
+                <figcaption>3m4h</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">2pdg / 2pdn</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/2pdg/2pdg.pdb" download title="Download 2pdg PDB">
+              <figure>
+                <img src="data/2pdg/2pdg.jpg" alt="2pdg structure" loading="lazy" width="120" height="120">
+                <figcaption>2pdg</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/2pdg/2pdn.pdb" download title="Download 2pdn PDB">
+              <figure>
+                <img src="data/2pdg/2pdn.jpg" alt="2pdn structure" loading="lazy" width="120" height="120">
+                <figcaption>2pdn</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">3fyv / 3fy9</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/3fyv/3fyv.pdb" download title="Download 3fyv PDB">
+              <figure>
+                <img src="data/3fyv/3fyv.jpg" alt="3fyv structure" loading="lazy" width="120" height="120">
+                <figcaption>3fyv</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/3fyv/3fy9.pdb" download title="Download 3fy9 PDB">
+              <figure>
+                <img src="data/3fyv/3fy9.jpg" alt="3fy9 structure" loading="lazy" width="120" height="120">
+                <figcaption>3fy9</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">1us0 / 3lbo</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/1us0/1us0.pdb" download title="Download 1us0 PDB">
+              <figure>
+                <img src="data/1us0/1us0.jpg" alt="1us0 structure" loading="lazy" width="120" height="120">
+                <figcaption>1us0</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/1us0/3lbo.pdb" download title="Download 3lbo PDB">
+              <figure>
+                <img src="data/1us0/3lbo.jpg" alt="3lbo structure" loading="lazy" width="120" height="120">
+                <figcaption>3lbo</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">3c3u / 3gug</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/3c3u/3c3u.pdb" download title="Download 3c3u PDB">
+              <figure>
+                <img src="data/3c3u/3c3u.jpg" alt="3c3u structure" loading="lazy" width="120" height="120">
+                <figcaption>3c3u</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/3c3u/3gug.pdb" download title="Download 3gug PDB">
+              <figure>
+                <img src="data/3c3u/3gug.jpg" alt="3gug structure" loading="lazy" width="120" height="120">
+                <figcaption>3gug</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">2pzn / 2pdp</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/2pzn/2pzn.pdb" download title="Download 2pzn PDB">
+              <figure>
+                <img src="data/2pzn/2pzn.jpg" alt="2pzn structure" loading="lazy" width="120" height="120">
+                <figcaption>2pzn</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/2pzn/2pdp.pdb" download title="Download 2pdp PDB">
+              <figure>
+                <img src="data/2pzn/2pdp.jpg" alt="2pdp structure" loading="lazy" width="120" height="120">
+                <figcaption>2pdp</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">2obf / 2g8n</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/2obf/2obf.pdb" download title="Download 2obf PDB">
+              <figure>
+                <img src="data/2obf/2obf.jpg" alt="2obf structure" loading="lazy" width="120" height="120">
+                <figcaption>2obf</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/2obf/2g8n.pdb" download title="Download 2g8n PDB">
+              <figure>
+                <img src="data/2obf/2g8n.jpg" alt="2g8n structure" loading="lazy" width="120" height="120">
+                <figcaption>2g8n</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">2ony / 2onz</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/2ony/2ony.pdb" download title="Download 2ony PDB">
+              <figure>
+                <img src="data/2ony/2ony.jpg" alt="2ony structure" loading="lazy" width="120" height="120">
+                <figcaption>2ony</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/2ony/2onz.pdb" download title="Download 2onz PDB">
+              <figure>
+                <img src="data/2ony/2onz.jpg" alt="2onz structure" loading="lazy" width="120" height="120">
+                <figcaption>2onz</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="profamily-card">
+          <h3 class="profamily-title">3fs6 / 3f8y</h3>
+          <div class="profamily-members">
+            <a class="promember" href="data/3fs6/3fs6.pdb" download title="Download 3fs6 PDB">
+              <figure>
+                <img src="data/3fs6/3fs6.jpg" alt="3fs6 structure" loading="lazy" width="120" height="120">
+                <figcaption>3fs6</figcaption>
+              </figure>
+            </a>
+            <a class="promember" href="data/3fs6/3f8y.pdb" download title="Download 3f8y PDB">
+              <figure>
+                <img src="data/3fs6/3f8y.jpg" alt="3f8y structure" loading="lazy" width="120" height="120">
+                <figcaption>3f8y</figcaption>
+              </figure>
+            </a>
+          </div>
+        </article>
         </div>
-        <div id = 'workflowdiv' style="background-color:#ffffff;">
-            <h1 class ="section" style="text-align: center; font-size: 48px;" >
-                Dataset
-            </h1>
-        </div>
-        <div>
-            <h2 style="font-size: 24px; text-align: center; 
-            margin-left: 50px; margin-top: 10px; 
-            margin-bottom: 30px;">
-                AlphaFold2's predicted protein structures
-            </h2>
-            <div class="allpro">
-                <div class="profamily" style="width: 360px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1nje
-                        </h1>
-                        <a href="data/1nje/1nje_al.pdb" download>
-                            <img src="data/1nje/1nje.jpg" alt="1nje" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1nja
-                        </h1>
-                        <a href="data/1nje/1nja_al.pdb" download>
-                            <img src="data/1nje/1nja.jpg" alt="1nja" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1njc
-                        </h1>
-                        <a href="data/1nje/1njc_al.pdb" download>
-                            <img src="data/1nje/1njc.jpg" alt="1njc" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1syh
-                        </h1>
-                        <a href="data/1syh/1syh_al.pdb" download>
-                            <img src="data/1syh/1syh.jpg" alt="1syh" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1syi
-                        </h1>
-                        <a href="data/1syh/1syi_al.pdb" download>
-                            <img src="data/1syh/1syi.jpg" alt="1syi" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1hk1
-                        </h1>
-                        <a href="data/1hk1/1hk1_al.pdb" download>
-                            <img src="data/1hk1/1hk1.jpg" alt="1hk1" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1hk2
-                        </h1>
-                        <a href="data/1hk1/1hk2_al.pdb" download>
-                            <img src="data/1hk1/1hk2.jpg" alt="1hk2" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1oh0
-                        </h1>
-                        <a href="data/1oh0/1oh0_al.pdb" download>
-                            <img src="data/1oh0/1oh0.jpg" alt="1oh0" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1w6y
-                        </h1>
-                        <a href="data/1oh0/1w6y_al.pdb" download>
-                            <img src="data/1oh0/1w6y.jpg" alt="1w6y" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="allpro">
-                <div class="profamily" style="width: 360px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1a4h
-                        </h1>
-                        <a href="data/1a4h/1a4h_al.pdb" download>
-                            <img src="data/1a4h/1a4h.jpg" alt="1a4h" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2yge
-                        </h1>
-                        <a href="data/1a4h/2yge_al.pdb" download>
-                            <img src="data/1a4h/2yge.jpg" alt="1yge" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2ygf
-                        </h1>
-                        <a href="data/1a4h/2ygf_al.pdb" download>
-                            <img src="data/1a4h/2ygf.jpg" alt="1ygf" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3ry2
-                        </h1>
-                        <a href="data/3ry2/3ry2_al.pdb" download>
-                            <img src="data/3ry2/3ry2.jpg" alt="3ry2" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3rdo
-                        </h1>
-                        <a href="data/3ry2/3rdo_al.pdb" download>
-                            <img src="data/3ry2/3rdo.jpg" alt="3rdo" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3neo
-                        </h1>
-                        <a href="data/3neo/3neo_al.pdb" download>
-                            <img src="data/3neo/3neo.jpg" alt="3neo" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3nex
-                        </h1>
-                        <a href="data/3neo/3nex_al.pdb" download>
-                            <img src="data/3neo/3nex.jpg" alt="3nex" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1k3l
-                        </h1>
-                        <a href="data/1k3l/1k3l_al.pdb" download>
-                            <img src="data/1k3l/1k3l.jpg" alt="1k3l" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1ydk
-                        </h1>
-                        <a href="data/1k3l/1ydk_al.pdb" download>
-                            <img src="data/1k3l/1ydk.jpg" alt="1ydk" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="allpro">
-                <div class="profamily" style="width: 360px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2fr3
-                        </h1>
-                        <a href="data/2fr3/2fr3_al.pdb" download>
-                            <img src="data/2fr3/2fr3.jpg" alt="2fr3" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2g78
-                        </h1>
-                        <a href="data/2fr3/2g78_al.pdb" download>
-                            <img src="data/2fr3/2g78.jpg" alt="2g78" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3cwk
-                        </h1>
-                        <a href="data/2fr3/3cwk_al.pdb" download>
-                            <img src="data/2fr3/3cwk.jpg" alt="3cwk" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1e2k
-                        </h1>
-                        <a href="data/1e2k/1e2k_al.pdb" download>
-                            <img src="data/1e2k/1e2k.jpg" alt="1e2k" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1e2l
-                        </h1>
-                        <a href="data/1e2k/1e2l_al.pdb" download>
-                            <img src="data/1e2k/1e2l.jpg" alt="1e2l" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3kgu
-                        </h1>
-                        <a href="data/3kgu/3kgu_al.pdb" download>
-                            <img src="data/3kgu/3kgu.jpg" alt="3kgu" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3kgt
-                        </h1>
-                        <a href="data/3kgu/3kgt_al.pdb" download>
-                            <img src="data/3kgu/3kgt.jpg" alt="3kgt" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1ql7
-                        </h1>
-                        <a href="data/1ql7/1ql7_al.pdb" download>
-                            <img src="data/1ql7/1ql7.jpg" alt="1ql7" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1v2k
-                        </h1>
-                        <a href="data/1ql7/1v2k_al.pdb" download>
-                            <img src="data/1ql7/1v2k.jpg" alt="1ql7" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="allpro">
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2ine
-                        </h1>
-                        <a href="data/2ine/2ine.pdb" download>
-                            <img src="data/2ine/2ine.jpg" alt="2ine" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2isf
-                        </h1>
-                        <a href="data/2ine/2isf.pdb" download>
-                            <img src="data/2ine/2isf.jpg" alt="2isf" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1pwm
-                        </h1>
-                        <a href="data/1pwm/1pwm.pdb" download>
-                            <img src="data/1pwm/1pwm.jpg" alt="1pwm" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2pdy
-                        </h1>
-                        <a href="data/1pwm/2pdy.pdb" download>
-                            <img src="data/1pwm/2pdy.jpg" alt="2pdy" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3fre
-                        </h1>
-                        <a href="data/3fre/3fre.pdb" download>
-                            <img src="data/3fre/3fre.jpg" alt="3fre" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3frb
-                        </h1>
-                        <a href="data/3fre/3frb.pdb" download>
-                            <img src="data/3fre/3frb.jpg" alt="3frb" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2dor
-                        </h1>
-                        <a href="data/2dor/2dor.pdb" download>
-                            <img src="data/2dor/2dor.jpg" alt="2dor" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1jrb
-                        </h1>
-                        <a href="data/2dor/1jrb.pdb" download>
-                            <img src="data/2dor/1jrb.jpg" alt="1jrb" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-            </div> 
-            <div class="allpro">
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2iki
-                        </h1>
-                        <a href="data/2iki/2iki.pdb" download>
-                            <img src="data/2iki/2iki.jpg" alt="2iki" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3m4h
-                        </h1>
-                        <a href="data/2iki/3m4h.pdb" download>
-                            <img src="data/2iki/3m4h.jpg" alt="3m4h" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2pdg
-                        </h1>
-                        <a href="data/2pdg/2pdg.pdb" download>
-                            <img src="data/2pdg/2pdg.jpg" alt="2pdg" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2pdn
-                        </h1>
-                        <a href="data/2pdg/2pdn.pdb" download>
-                            <img src="data/2pdg/2pdn.jpg" alt="2pdn" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3fyv
-                        </h1>
-                        <a href="data/3fyv/3fyv.pdb" download>
-                            <img src="data/3fyv/3fyv.jpg" alt="3fyv" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3fy9
-                        </h1>
-                        <a href="data/3fyv/3fy9.pdb" download>
-                            <img src="data/3fyv/3fy9.jpg" alt="3fy9" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            1us0
-                        </h1>
-                        <a href="data/1us0/1us0.pdb" download>
-                            <img src="data/1us0/1us0.jpg" alt="1us0" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3lbo
-                        </h1>
-                        <a href="data/1us0/3lbo.pdb" download>
-                            <img src="data/1us0/3lbo.jpg" alt="3lbo" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-            </div>  
-            <div class="allpro">
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3c3u
-                        </h1>
-                        <a href="data/3c3u/3c3u.pdb" download>
-                            <img src="data/3c3u/3c3u.jpg" alt="3c3u" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3gug
-                        </h1>
-                        <a href="data/3c3u/3gug.pdb" download>
-                            <img src="data/3c3u/3gug.jpg" alt="3gug" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2pzn
-                        </h1>
-                        <a href="data/2pzn/2pzn.pdb" download>
-                            <img src="data/2pzn/2pzn.jpg" alt="2pzn" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2pdp
-                        </h1>
-                        <a href="data/2pzn/2pdp.pdb" download>
-                            <img src="data/2pzn/2pdp.jpg" alt="2pdp" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2obf
-                        </h1>
-                        <a href="data/2obf/2obf.pdb" download>
-                            <img src="data/2obf/2obf.jpg" alt="2obf" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2g8n
-                        </h1>
-                        <a href="data/2obf/2g8n.pdb" download>
-                            <img src="data/2obf/2g8n.jpg" alt="2g8n" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div> 
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2ony
-                        </h1>
-                        <a href="data/2ony/2ony.pdb" download>
-                            <img src="data/2ony/2ony.jpg" alt="2ony" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            2onz
-                        </h1>
-                        <a href="data/2ony/2onz.pdb" download>
-                            <img src="data/2ony/2onz.jpg" alt="2onz" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="allpro">
-                <div class="profamily" style="width: 240px;">
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3fs6
-                        </h1>
-                        <a href="data/3fs6/3fs6.pdb" download>
-                            <img src="data/3fs6/3fs6.jpg" alt="3fs6" width="120px" height="120px">
-                        </a>
-                    </div>
-                    <div class="promember" onmouseover="style.opacity = 0.5" 
-                                        onmouseleave="style.opacity = 1.0"
-                                        onclick="style.opacity=1.0">
-                        <h1 style="position: absolute; font-size: 24px; color: lightblue;">
-                            3f8y
-                        </h1>
-                        <a href="data/3fs6/3f8y.pdb" download>
-                            <img src="data/3fs6/3f8y.jpg" alt="3f8y" width="120px" height="120px">
-                        </a>
-                    </div>
-                </div>
-                
-            </div>
-        </div>
-    </body>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>ProMI &mdash; University of Pisa</p>
+      <p>Protein mutation impact on ligand affinity</p>
+    </div>
+  </footer>
+</body>
 </html>

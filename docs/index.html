@@ -1,104 +1,82 @@
 <!DOCTYPE html>
-<html lang = "en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <title>ProMI</title>
-        <link rel="stylesheet" href="style.css">
-        <!-- <script src="lib/d3.js"></script> -->
-    </head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ProMI is a computational workflow for estimating the impact of amino acid mutations on protein-ligand affinity using AlphaFold2 models and molecular dynamics simulations.">
+  <title>ProMI | Protein Mutation Impact Workflow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="hero" onclick="location.href='index.html'">
+        <p class="hero-kicker">Computational Biology Workflow</p>
+        <h1>ProMI: Estimating the Impact of Amino Acid Mutations on Protein&ndash;Ligand Affinity</h1>
+        <p class="hero-subtitle">A workflow based on AlphaFold2 structure prediction and molecular dynamics simulation.</p>
+        <div class="hero-meta">
+          <span>University of Pisa</span>
+          <span>AlphaFold2 + MD simulation</span>
+          <span>Protein&ndash;ligand binding affinity</span>
+        </div>
+      </div>
 
-    <body>
-        <!-- <canvas id = "mycanvas" width = "1200" height="900" style="top:30px;left:0px" display="inline">
-        </canvas> -->
-        <div id ='introdiv' class ="introdiv" onclick="location.href='index.html'">
-            <h1 class="title" style = "margin-left: 20%; margin-right: 20%;">
-                <br></br>
-                ProMI: A computational workflow for estimation of amino
-                acid mutations impact on protein-ligand affinity based on
-                AlphaFold2 and MD simulation
-            </h1>
-            <h2 class="subtitle" >
-                University of Pisa
-            </h2>
-        </div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a class="active" href="index.html" aria-current="page">Home</a></li>
+          <li><a href="workflow.html">Workflow</a></li>
+          <li><a href="data.html">Data</a></li>
+          <li><a href="code.html">Use</a></li>
+          <li><a href="result.html">Results</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-        <div id = "bardiv">
-           <div id = "workflow" onclick="location.href='workflow.html'; style.background='lightblue'" 
-            onmouseover="style.background='dodgerblue'" 
-            onmouseout="style.background='lightblue'">
-            <h1 style="font-size: 20px; margin-top: 10px;">
-                Workflow
-            </h1>
-           </div>
-           <div id="data" onclick="location.href='data.html'; style.background='lightblue'" 
-           onmouseover="style.background='dodgerblue'" 
-           onmouseout="style.background='lightblue'">
-            <h1 style="font-size: 20px; margin-top: 10px;">
-                Data
-            </h1>
-           </div>
-           <div id="code" onclick="location.href='code.html'; style.background='lightblue'" 
-           onmouseover="style.background='dodgerblue'" 
-           onmouseout="style.background='lightblue'">
-            <h1 style="font-size: 20px; margin-top: 10px;">
-                Use
-            </h1>
-           </div>
-           <div id="result" onclick="location.href='result.html'; style.background='lightblue'" 
-           onmouseover="style.background='dodgerblue'" 
-           onmouseout="style.background='lightblue'">
-            <h1 style="font-size: 20px; margin-top: 10px;">
-                Result
-            </h1>
-           </div>
-           <div id="contact" onclick="location.href='contact.html'; style.background='lightblue'" 
-           onmouseover="style.background='dodgerblue'" 
-           onmouseout="style.background='lightblue'">
-            <h1 style="font-size: 20px; margin-top: 10px;">
-                Contact
-            </h1>
-           </div>
+  <main class="page-content">
+    <div class="container content-grid">
+      <section class="card abstract">
+        <p class="page-lead">ProMI combines predicted protein structures and molecular dynamics to evaluate how amino acid mutations affect protein&ndash;ligand binding.</p>
+        <h2 class="page-title" style="margin-top: 18px; font-size: 2rem;">Abstract</h2>
+
+        <p><strong>Background.</strong> Proteins are frequently affected by mutations with consequences for structural stability, functionality, and binding affinity toward ligands, with important biological effects. Molecular dynamics simulation (MDS) is one of the most effective tools for in silico prediction of binding affinity changes upon amino acid mutations. A fundamental requirement for this analysis is the availability of three-dimensional structures for both the wild-type (wt) and mutated protein isoforms. Until now, crystallographic models have been mostly used. Recently, with the development of AlphaFold2, high-accuracy protein structure predictions have become possible. This study proposes an automated computational workflow to compute the difference in binding free energy between the wt and mutated protein using AlphaFold2.</p>
+
+        <p><strong>Workflow.</strong> The workflow generates AlphaFold models for wt and mutated proteins and studies their interaction with ligands using MDS to calculate the difference in binding free energy and infer the mutation effect on binding affinity. To evaluate workflow confidence, two accuracy predictors are proposed: the distance between computed affinities of mutant and wt proteins (i.e., &Delta;&Delta;G = |&Delta;G<sub>mutant</sub> &minus; &Delta;G<sub>wt</sub>|), and an accuracy evaluation of wt protein models predicted with AlphaFold2 based on the analysis of side-chain orientation.</p>
+
+        <p><strong>Results.</strong> We observed that AlphaFold models coupled with MDS can be used in binding affinity measurements with accuracy comparable to that obtained using crystallographic structures. The workflow was validated through results obtained with crystallographic structures on a benchmark of proteins in complexes with small ligands, cofactors, and ions, covering a broad range of applications. The side-chain orientation parameter was identified as an important workflow confidence estimator because, despite the high accuracy of AlphaFold2 predictions, side-chain orientation in predicted wt proteins can significantly differ from crystallographic models, with considerable effects on binding affinity calculations.</p>
+
+        <p><strong>Conclusion.</strong> The proposed automated computational workflow successfully integrates AlphaFold2 with MDS for in silico prediction of protein&ndash;ligand binding affinity. Therefore, AlphaFold models can be beneficial in studying the effect of mutations on binding affinity even for proteins without available crystallographic structures.</p>
+      </section>
+
+      <section class="two-col">
+        <div class="card section-block">
+          <h2>What this site provides</h2>
+          <ul class="key-points">
+            <li>An overview of the ProMI computational workflow.</li>
+            <li>Predicted structure data used in the study.</li>
+            <li>Instructions for running the workflow from source and Docker images.</li>
+            <li>Summary figures and simulation results.</li>
+          </ul>
         </div>
-        <div id="abstract">
-            <h1 class="section">
-                Abstract
-            </h1>
-            <p style="font-size: 24px; text-align: justify; margin-left: 20%; margin-right: 20%;">
-            <b>Background:</b> Proteins are frequently affected by mutations with consequences on 
-            their structure’s stability, functionality, and binding affinity towards ligands, 
-            with important biological effects. Molecular Dynamics Simulation (MDS) is one of 
-            the most effective tools to in silico predict the binding affinity changes upon 
-            aminoacidic mutations. A fundamental requirement to conduct this analysis is the 
-            availability of the three-dimensional structures of the wild-type (wt) and mutated 
-            protein isoforms. Until now, crystallographic models have been mostly used. Recently, 
-            with the development of AlphaFold2, protein structure predictions with high model 
-            accuracy are possible. In this study, an automated computational workflow to compute 
-            the difference in the binding free energy between the wt and the mutated protein using 
-            AlphaFold2 is proposed. The workflow consists of generating the AlphaFold models for 
-            the wt and mutated proteins and studying their interaction with ligands using MDS to 
-            calculate the difference in binding free energy and infer the mutation effect on binding 
-            affinity. To evaluate the workflow confidence, two accuracy predictors are proposed: 
-            the distance between computed affinities of mutant and wt proteins 
-            (i.e. &Delta;&Delta;G = |&Delta; G <sub>mutant</sub> - &Delta; G<sub>wt</sub>|), and an accuracy 
-            evaluation of the wt proteins models predicted with AlphaFold2 based on the analysis 
-            of side chains orientation. <br>
-            <b>Results: </b>We observed how AlphaFold’s models coupled with MDS can be used in 
-            binding affinity measurements with an accuracy comparable to that obtained by using 
-            crystallographic structures. The workflow is validated through results obtained by using 
-            crystallographic structures on a benchmark constituted by proteins in complexes with 
-            small ligands, cofactors, and ions, with a high variability of applications. The side chains 
-            orientation parameter has been identified as an important workflow confidence 
-            estimator because, even though the high accuracy of AlphaFold2 predictions, side 
-            chains orientation in predicted wt proteins can significantly differ from the 
-            crystallographic models, with considerable effects on binding affinity calculations. <br>
-            <b>Conclusion:</b> The proposed automated computational workflow successfully integrates 
-            AlphaFold2 with MDS for in silico predicting protein-ligand binding affinity. Thus, 
-            AlphaFold’s models can be beneficial in studying the effect of mutations on binding 
-            affinity even for proteins with unavailable crystallographic structures. 
-            </p>
+        <div class="card section-block">
+          <h2>Resources</h2>
+          <p>Explore the project materials and source code:</p>
+          <div class="inline-links">
+            <a class="button-link" href="https://github.com/Unipisa/ProMI" target="_blank" rel="noopener noreferrer">ProMI repository</a>
+            <a class="button-link" href="workflow.html">View workflow</a>
+            <a class="button-link" href="code.html">Usage guide</a>
+          </div>
         </div>
-    </body>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>ProMI &mdash; University of Pisa</p>
+      <p>Protein mutation impact on ligand affinity</p>
+    </div>
+  </footer>
+</body>
 </html>
-

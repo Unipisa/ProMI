@@ -1,51 +1,70 @@
 <!DOCTYPE html>
-<html lang = "en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <title>Data</title>
-        <link rel="stylesheet" href="style.css">
-        <!-- <script src="lib/d3.js"></script> -->
-    </head>
-
-    <body>
-        <div id ='introdiv' class ="introdiv" onclick="location.href='index.html'">
-            <h1 class="title" style = "margin-left: 20%; margin-right: 20%;">
-                <br></br>
-                ProMI: A computational workflow for estimation of amino
-                acid mutations impact on protein-ligand affinity based on
-                AlphaFold2 and MD simulation
-            </h1>
-            <h2 class="subtitle" >
-                University of Pisa
-            </h2>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Results and validation figures for the ProMI workflow.">
+  <title>Results | ProMI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="hero" onclick="location.href='index.html'">
+        <p class="hero-kicker">Computational Biology Workflow</p>
+        <h1>ProMI: Estimating the Impact of Amino Acid Mutations on Protein&ndash;Ligand Affinity</h1>
+        <p class="hero-subtitle">A workflow based on AlphaFold2 structure prediction and molecular dynamics simulation.</p>
+        <div class="hero-meta">
+          <span>University of Pisa</span>
+          <span>AlphaFold2 + MD simulation</span>
         </div>
-        <div>
-            <h1 class ="section" >
-                Result
-            </h1>
-            <h2 style="margin-bottom: 50px;">
-                Ground truth and calculated &Delta;&Delta;G value. 
-            </h2>
-            <img src="ddg.jpg" width="1000" height="450">
+      </div>
 
-            <h2 style="margin-bottom: 50px;">
-                Confusion matrix 
-            </h2>
-            <img src="confusionmatrix.jpg" width="550" height="450">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workflow.html">Workflow</a></li>
+          <li><a href="data.html">Data</a></li>
+          <li><a href="code.html">Use</a></li>
+          <li><a class="active" href="result.html" aria-current="page">Results</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
+  <main class="page-content">
+    <div class="container content-grid">
+      <section class="card">
+        <h2 class="page-title">Results</h2>
+        <p class="page-lead">Summary figures from the ProMI evaluation, including predicted affinity changes and classification performance.</p>
+      </section>
 
-            <h2 style="margin-bottom: 50px;">
-                Simulation result
-            </h2>
-            <p style="margin-left: 5%; margin-right: 5%; text-align: center; margin-top: 20px;">
-                Results of 5 simulations for each protein (both AlphaFold predicted and 
-                crystallographic structures) is available at: 
-                <a href="simulationres.html">this link</a>
-            </p>
-            
-        </div>
-    </body>
+      <section class="card figure-stack">
+        <figure class="figure">
+          <img src="ddg.jpg" alt="Chart comparing ground truth and calculated Delta Delta G values." loading="lazy">
+          <figcaption><strong>Figure 1.</strong> Ground truth and calculated &Delta;&Delta;G values.</figcaption>
+        </figure>
+
+        <figure class="figure figure-narrow">
+          <img src="confusionmatrix.jpg" alt="Confusion matrix summarizing prediction outcomes." loading="lazy">
+          <figcaption><strong>Figure 2.</strong> Confusion matrix for mutation effect predictions.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card section-block">
+        <h2>Simulation details</h2>
+        <p>Detailed results from 5 simulations for each protein (both AlphaFold-predicted and crystallographic structures) are available in the simulation results table.</p>
+        <p><a class="button-link" href="simulationres.html">Open simulation results</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>ProMI &mdash; University of Pisa</p>
+      <p>Protein mutation impact on ligand affinity</p>
+    </div>
+  </footer>
+</body>
 </html>
-        

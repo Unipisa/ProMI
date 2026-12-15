@@ -1,31 +1,59 @@
 <!DOCTYPE html>
-<html lang = "en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <title>Workflow</title>
-        <link rel="stylesheet" href="style.css">
-        <!-- <script src="lib/d3.js"></script> -->
-    </head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Overview of the ProMI workflow for estimating mutation impact on protein-ligand affinity.">
+  <title>Workflow | ProMI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="hero" onclick="location.href='index.html'">
+        <p class="hero-kicker">Computational Biology Workflow</p>
+        <h1>ProMI: Estimating the Impact of Amino Acid Mutations on Protein&ndash;Ligand Affinity</h1>
+        <p class="hero-subtitle">A workflow based on AlphaFold2 structure prediction and molecular dynamics simulation.</p>
+        <div class="hero-meta">
+          <span>University of Pisa</span>
+          <span>AlphaFold2 + MD simulation</span>
+        </div>
+      </div>
 
-    <body>
-        <div id ='introdiv' class ="introdiv" onclick="location.href='index.html'">
-            <h1 class="title" style = "margin-left: 20%; margin-right: 20%;">
-                <br></br>
-                ProMI: A computational workflow for estimation of amino
-                acid mutations impact on protein-ligand affinity based on
-                AlphaFold2 and MD simulation
-            </h1>
-            <h2 class="subtitle" >
-                University of Pisa
-            </h2>
-        </div>
-        <h2 class="subtitle" >
-            Workflow
-        </h2>
-        <div class="container">
-            <img width="1000" height="625" src="workflow.jpg">
-        </div>
-    </body>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a class="active" href="workflow.html" aria-current="page">Workflow</a></li>
+          <li><a href="data.html">Data</a></li>
+          <li><a href="code.html">Use</a></li>
+          <li><a href="result.html">Results</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <div class="container content-grid">
+      <section class="card">
+        <h2 class="page-title">Workflow</h2>
+        <p class="page-lead">The ProMI pipeline combines AlphaFold2 structure generation with molecular dynamics simulation to estimate mutation-induced changes in protein&ndash;ligand binding free energy.</p>
+      </section>
+
+      <section class="card workflow-figure">
+        <figure class="figure">
+          <img src="workflow.jpg" alt="Diagram of the ProMI computational workflow showing the main steps from structure generation to binding affinity estimation." loading="lazy">
+          <figcaption>Overview of the ProMI workflow for wild-type and mutated protein analysis.</figcaption>
+        </figure>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>ProMI &mdash; University of Pisa</p>
+      <p>Protein mutation impact on ligand affinity</p>
+    </div>
+  </footer>
+</body>
 </html>

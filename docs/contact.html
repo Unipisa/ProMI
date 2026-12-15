@@ -1,80 +1,81 @@
 <!DOCTYPE html>
-<html lang = "en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <title>Data</title>
-        <link rel="stylesheet" href="style.css">
-        <!-- <script src="lib/d3.js"></script> -->
-    </head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact information for the ProMI project team at the University of Pisa.">
+  <title>Contact | ProMI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="hero" onclick="location.href='index.html'">
+        <p class="hero-kicker">Computational Biology Workflow</p>
+        <h1>ProMI: Estimating the Impact of Amino Acid Mutations on Protein&ndash;Ligand Affinity</h1>
+        <p class="hero-subtitle">A workflow based on AlphaFold2 structure prediction and molecular dynamics simulation.</p>
+        <div class="hero-meta">
+          <span>University of Pisa</span>
+          <span>AlphaFold2 + MD simulation</span>
+        </div>
+      </div>
 
-    <body>
-        <div id ='introdiv' class ="introdiv" onclick="location.href='index.html'">
-            <h1 class="title" style = "margin-left: 20%; margin-right: 20%;">
-                <br></br>
-                ProMI: A computational workflow for estimation of amino
-                acid mutations impact on protein-ligand affinity based on
-                AlphaFold2 and MD simulation
-            </h1>
-            <h2 class="subtitle" >
-                University of Pisa
-            </h2>
-        </div>
-        <div>
-            <h1 class ="section" >
-                Contact
-            </h1>
-            
-        </div>
-        <div class="contactbox">
-            <div class="contactpic">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workflow.html">Workflow</a></li>
+          <li><a href="data.html">Data</a></li>
+          <li><a href="code.html">Use</a></li>
+          <li><a href="result.html">Results</a></li>
+          <li><a class="active" href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-            </div>
-            <div class="contactinfo">
-                <h1>
-                    Paolo Milazzo
-                </h1>
-                <br></br>
-                <h2>
-                    Administrator
-                    <br></br>
-                    Email: paolo.milazzo@unipi.it
-                </h2>
-            </div>
-        </div>
-        <div class="contactbox">
-            <div class="contactpic">
+  <main class="page-content">
+    <div class="container content-grid">
+      <section class="card">
+        <h2 class="page-title">Contact</h2>
+        <p class="page-lead">For questions about the workflow, methodology, or implementation, please contact the project team.</p>
+      </section>
 
-            </div>
-            <div class="contactinfo">
-                <h1>
-                    Martina Cirinciani
-                </h1>
-                <br></br>
-                <h2>
-                    Chemical theory
-                    <br></br>
-                    Email: m.cirinciani@student.unisi.it
-                </h2>
-            </div>
-        </div>
-        <div class="contactbox">
-            <div class="contactpic">
+      <section class="contact-list" aria-label="Team contacts">
+        <article class="contact-card">
+          <div class="contact-avatar" aria-hidden="true">PM</div>
+          <div class="contact-info">
+            <h2>Paolo Milazzo</h2>
+            <p class="contact-role">Project administrator</p>
+            <p>Email: <a href="mailto:paolo.milazzo@unipi.it">paolo.milazzo@unipi.it</a></p>
+          </div>
+        </article>
 
-            </div>
-            <div class="contactinfo">
-                <h1>
-                    Giang Pham
-                </h1>
-                <br></br>
-                <h2>
-                    Implementation
-                    <br></br>
-                    Email: tranhuong.giangpham@phd.unipi.it
-                </h2>
-            </div>
-        </div>
-    </body>
+        <article class="contact-card">
+          <div class="contact-avatar" aria-hidden="true">MC</div>
+          <div class="contact-info">
+            <h2>Martina Cirinciani</h2>
+            <p class="contact-role">Chemical theory</p>
+            <p>Email: <a href="mailto:m.cirinciani@student.unisi.it">m.cirinciani@student.unisi.it</a></p>
+          </div>
+        </article>
+
+        <article class="contact-card">
+          <div class="contact-avatar" aria-hidden="true">GP</div>
+          <div class="contact-info">
+            <h2>Giang Pham</h2>
+            <p class="contact-role">Implementation</p>
+            <p>Email: <a href="mailto:tranhuong.giangpham@phd.unipi.it">tranhuong.giangpham@phd.unipi.it</a></p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>ProMI &mdash; University of Pisa</p>
+      <p>Protein mutation impact on ligand affinity</p>
+    </div>
+  </footer>
+</body>
 </html>
-        

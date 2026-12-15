@@ -1,193 +1,184 @@
 <!DOCTYPE html>
-<html lang = "en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <title>Use</title>
-        <link rel="stylesheet" href="style.css">
-        <!-- <script src="lib/d3.js"></script> -->
-    </head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How to run the ProMI workflow, including requirements, Docker images, input files, and example commands.">
+  <title>Use | ProMI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="hero" onclick="location.href='index.html'">
+        <p class="hero-kicker">Computational Biology Workflow</p>
+        <h1>ProMI: Estimating the Impact of Amino Acid Mutations on Protein&ndash;Ligand Affinity</h1>
+        <p class="hero-subtitle">A workflow based on AlphaFold2 structure prediction and molecular dynamics simulation.</p>
+        <div class="hero-meta">
+          <span>University of Pisa</span>
+          <span>AlphaFold2 + MD simulation</span>
+        </div>
+      </div>
 
-    <body>
-        <div id ='introdiv' class ="introdiv" onclick="location.href='index.html'">
-            <h1 class="title" style = "margin-left: 20%; margin-right: 20%;">
-                <br></br>
-                ProMI: A computational workflow for estimation of amino
-                acid mutations impact on protein-ligand affinity based on
-                AlphaFold2 and MD simulation
-            </h1>
-            <h2 class="subtitle" >
-                University of Pisa
-            </h2>
-        </div>
-        <div>
-            <h1 class ="section" >
-                How to use the workflow
-            </h1>    
-        </div>
-        <div>
-            <h2 style="margin-left: 20%; margin-right: 20%; text-align: justify;">
-                Requirement:
-            </h2>
-            <p style="margin-left: 20%; margin-right: 20%; text-align: justify; margin-top: 20px;">
-                - The workflow requires 3 docker images, source code of the workflow and source code to run AlphaFold. 
-                <br></br>
-                - The workflow is developed by python hence it also requires python and common package like numpy. 
-                <br></br>
-                - To use AlphaFold, it is also necessary to download the database. 
-                <br></br>
-                - 4 input files are required: wt crystallographic model (.pdb format), 
-                input file and mutation file follow a predefine template and the FASTA file of the wt protein.
-                <br></br>
-                - Note: The workflow can take longer than an ssh session, so it is suggested to run with a screen or tmux session.  
-                <br></br>
-            </p>
-        </div>
-        <div>
-            <h2 style="margin-left: 20%; margin-right: 20%; text-align: justify;">
-                Docker images: 
-            </h2>
-            <p style="margin-left: 20%; margin-right: 20%; text-align: justify; margin-top: 20px;">
-                - Docker image for the worklfow: 
-                <a href="https://hub.docker.com/repository/docker/giangpth/mpli/general">link</a>
-                <br></br>
-                - Docker image for AlphaFold (the compatible version with the workflow): 
-                <a href="https://hub.docker.com/repository/docker/giangpth/promialphafold/general">link</a>
-                <br></br>
-                - Docker image for Acpype (the compatible version with the workflow): 
-                <a href="https://hub.docker.com/repository/docker/giangpth/promiacpype/general">link</a>
-                <br></br>
-            </p>
-        </div>
-        <div>
-            <h2 style="margin-left: 20%; margin-right: 20%; text-align: justify;">
-                Source code for the workflow:
-            </h2>
-            <p style="margin-left: 20%; margin-right: 20%; text-align: justify; margin-top: 20px;">
-                - The source code needed to run the workflow is available at: 
-                <a href="https://github.com/Unipisa/ProMI">ProMI repository</a>
-                <br></br>
-            </p>
-        </div>
-        <div>
-            <h2 style="margin-left: 20%; margin-right: 20%; text-align: justify;">
-                Instruction:
-            </h2>
-            <p style="margin-left: 20%; margin-right: 20%; text-align: justify; margin-top: 20px;">
-                - Down load the database of AlphaFold as instruction at: 
-                <a href="https://github.com/google-deepmind/alphafold">AlphaFold repository</a>
-                <br></br>
-                - Clone the github repository of the source code and decompress alphafold folder (named alphafold.tar.gz)
-                <br></br>
-                - Prepare the input files: The wt crystallographic structure and the FASTA file of wt protein can be downloaded at: 
-                <a href="https://www.rcsb.org">Protein data bank</a>
-                <br></br>
-                - Input file template: in which lines start with "#" are instruction; data_dir is the path to the folder contains AlphaFold database <br></br>
-                <code class="inlinecode">
-                    # type of protein, can only be one of the following: mono<br></br>
-                    type 				= mono<br></br>
-                    # number of chain<br></br>
-                    num_chain 			= 1<br></br>
-                    # force field family, only support amber at this moment <br></br>
-                    ff 					= amber<br></br>
-                    # name of ligand of interest, modifty to the name of ligand <br></br>
-                    lig 					= TMC<br></br>
-                    # name of the force field, choose between: amber03, amber94, amber96, amber99, 
-                    amber99sb, amber99sb-ildn, ambergs<br></br>
-                    ff_name				= amber99<br></br>
-                    # name of the water model <br></br>
-                    water 				= tip3p<br></br>
-                    # box type, choose between: triclinic, cubic, dodecahedron, octahedron<br></br>
-                    bt		 			= dodecahedron<br></br>
-                    # Positive charge name <br></br>
-                    p_name				= NA<br></br>
-                    # Negative charge name<br></br>
-                    n_name				= CL<br></br>
-                    # number of simulation steps, this determines 
-                    the time of the simulation time (ns) = sim_step*0.002/1000 <br></br>
-                    sim_step				= 2000000<br></br>
-                    # data directory for AlphaFold, set to the absolute path<br></br>
-                    data_dir 			= /data/genetic_databases/<br></br>
-                </code>
-                - Mutation file template: each line corresponds to a mutant protein. 
-                Keyword "point" indicate point mutation. Each point mutation follow the format 
-                [chain-id]_[original amino acid][position of amino acid][new amino acid].
-                For multiple points mutation, separate each mutation by a comma.
-                Remember to list an identical mutation for the wt structure<br></br>
-                <code class="inlinecode">
-                    point: 1_Y56F <br></br>
-                    point: 1_Y56Y
-                </code>
-                <br></br>
-                - Command to run the workflow:<br></br>
-                <code class="inlinecode">
-                    python3 pythonScript/workflowmut.py -i [path to the input file] 
-                    -f [path to the wt FASTA file] -m [path to the mutation file] 
-                    -p [path to the wt crystallographic file] -a [path to alphafold folder] 
-                    -l [name of the acpype docker image] -c [name of the workflow docker image] 
-                    -w [path to the output folder] -n [number of simulations for each protein] 
-                </code>
-                <br></br>
-                - An example command to run the workflow (the flag -d is for debug mode)<br></br>
-                <code class="inlinecode">
-                    python3 pythonScript/workflowmut.py -i test_data/1e2k/input_1e2k_ff99.txt 
-                    -f test_data/1e2k/rcsb_pdb_1E2K.fasta -m test_data/1e2k/mutations_1e2k.txt 
-                    -p test_data/1e2k/1e2k.pdb -a /home/t.pham1/alphafold 
-                    -l acpype/acpype -c mpli -w /home/t.pham1/workspace/scripts/test_res 
-                    -n 2 -d
-                </code>
-            </p>
-            <br></br>
-            <h2 style="margin-left: 20%; margin-right: 20%; text-align: justify;">
-                Advanced configuration:
-            </h2>
-            <p style="margin-left: 20%; margin-right: 20%; text-align: justify; margin-top: 20px;">
-                - To modify the default configuration of the MD simulation, 
-                users can modify the GROMACS ".mpd" files in folder "pythonScript/data".
-                <br></br>
-                - It is also possible to modify the parameters for 
-                gmx_MMPBSA by modifying the file "mmpbsa.in" in "pythonScript/data" folder.
-                <br></br>
-            </p>
-            <h2 style="margin-left: 20%; margin-right: 20%; text-align: justify;">
-                Output:
-            </h2>
-            <p style="margin-left: 20%; margin-right: 20%; text-align: justify; margin-top: 20px;">
-                - The output will be generated in a folder with the name of the wt protein. 
-                <br></br>
-                - The general output named "PROMI_OUTPUT.txt" can be found inside this folder 
-                which contains the information of: 
-                the binding free energy of all the simulation for wt and mutant proteins;
-                the average bindig free energy of each protein w.r.t the relative variance threshold of 0.05;
-                the confidence of the prediction. An example of the output file can be found below:
-                <br></br>
-                <code class="inlinecode">
-                    Wt protein's binding free energy of 5 simulations<br></br>
-                    -40.98<br></br>
-                    -40.58<br></br>
-                    -41.02<br></br>
-                    -36.57<br></br>
-                    -41.02<br></br>
-                    <br></br>
-                    Mutation Y56F binding free energy of 5 simulations<br></br>
-                    -39.68<br></br>
-                    -35.4<br></br>
-                    -43.66<br></br>
-                    -41.06<br></br>
-                    -38.67<br></br>
-                    <br></br>
-                    Average binding free energy of WT: -40.034000000000006<br></br>
-                    <br></br>
-                    Average binding free energy of Y56F:-39.694<br></br>
-                        Delta G: 0.3400000000000034<br></br>
-                        Confidence: 0.5602495243669398<br></br>
-                </code>
-                <br></br>
-                - Users can find more detail about the AlphaFold's prediction result, 
-                simulation result for each protein inside each subfolder of each protein. 
-            </p>
-        </div>
-    </body>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workflow.html">Workflow</a></li>
+          <li><a href="data.html">Data</a></li>
+          <li><a class="active" href="code.html" aria-current="page">Use</a></li>
+          <li><a href="result.html">Results</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <div class="container content-grid">
+      <section class="card">
+        <h2 class="page-title">How to use the workflow</h2>
+        <p class="page-lead">This guide summarizes the requirements, input files, and commands needed to run ProMI.</p>
+      </section>
+
+      <section class="card section-block">
+        <h2>Requirements</h2>
+        <ul class="info-list">
+          <li>The workflow requires three Docker images, the workflow source code, and the AlphaFold source code.</li>
+          <li>Python is required (with common packages such as NumPy).</li>
+          <li>The AlphaFold database must be downloaded before running structure prediction.</li>
+          <li>Four input files are required: the wild-type crystallographic model (<code>.pdb</code>), an input configuration file, a mutation file, and the FASTA file of the wild-type protein.</li>
+        </ul>
+        <p class="note" style="margin-top: 16px;"><strong>Note:</strong> A full run can take longer than a typical SSH session. Running the workflow inside a <code>screen</code> or <code>tmux</code> session is recommended.</p>
+      </section>
+
+      <section class="card section-block">
+        <h2>Docker images</h2>
+        <ul class="info-list">
+          <li>Workflow image: <a href="https://hub.docker.com/repository/docker/giangpth/mpli/general" target="_blank" rel="noopener noreferrer">giangpth/mpli</a></li>
+          <li>AlphaFold image (compatible version): <a href="https://hub.docker.com/repository/docker/giangpth/promialphafold/general" target="_blank" rel="noopener noreferrer">giangpth/promialphafold</a></li>
+          <li>Acpype image (compatible version): <a href="https://hub.docker.com/repository/docker/giangpth/promiacpype/general" target="_blank" rel="noopener noreferrer">giangpth/promiacpype</a></li>
+        </ul>
+      </section>
+
+      <section class="card section-block">
+        <h2>Source code</h2>
+        <p>The source code needed to run the workflow is available in the <a href="https://github.com/Unipisa/ProMI" target="_blank" rel="noopener noreferrer">ProMI repository</a>.</p>
+      </section>
+
+      <section class="card section-block">
+        <h2>Setup and input files</h2>
+        <ul class="info-list">
+          <li>Download the AlphaFold database following the instructions in the <a href="https://github.com/google-deepmind/alphafold" target="_blank" rel="noopener noreferrer">AlphaFold repository</a>.</li>
+          <li>Clone the ProMI repository and decompress the AlphaFold folder (<code>alphafold.tar.gz</code>).</li>
+          <li>Prepare the input files. The wild-type crystallographic structure and FASTA file can be downloaded from the <a href="https://www.rcsb.org" target="_blank" rel="noopener noreferrer">Protein Data Bank</a>.</li>
+        </ul>
+
+        <h3 style="margin: 20px 0 8px; color: #18324a;">Input file template</h3>
+        <p>Lines starting with <code>#</code> are comments. <code>data_dir</code> should point to the AlphaFold database folder.</p>
+        <pre class="code-block"><code># type of protein, can only be one of the following: mono
+type                = mono
+# number of chain
+num_chain           = 1
+# force field family, only support amber at this moment
+ff                  = amber
+# name of ligand of interest, modify to the name of ligand
+lig                 = TMC
+# name of the force field, choose between: amber03, amber94, amber96, amber99,
+# amber99sb, amber99sb-ildn, ambergs
+ff_name             = amber99
+# name of the water model
+water               = tip3p
+# box type, choose between: triclinic, cubic, dodecahedron, octahedron
+bt                  = dodecahedron
+# Positive charge name
+p_name              = NA
+# Negative charge name
+n_name              = CL
+# number of simulation steps, this determines
+# the time of the simulation time (ns) = sim_step*0.002/1000
+sim_step            = 2000000
+# data directory for AlphaFold, set to the absolute path
+data_dir            = /data/genetic_databases/</code></pre>
+
+        <h3 style="margin: 20px 0 8px; color: #18324a;">Mutation file template</h3>
+        <p>Each line corresponds to a mutant protein. The keyword <code>point</code> indicates a point mutation. Each mutation follows the format <code>[chain-id]_[original amino acid][position][new amino acid]</code>. For multiple point mutations, separate each mutation with a comma. Include an identical mutation entry for the wild-type structure.</p>
+        <pre class="code-block"><code>point: 1_Y56F
+point: 1_Y56Y</code></pre>
+      </section>
+
+      <section class="card section-block">
+        <h2>Run command</h2>
+        <p>General command:</p>
+        <pre class="code-block"><code>python3 pythonScript/workflowmut.py \
+  -i [path to the input file] \
+  -f [path to the wt FASTA file] \
+  -m [path to the mutation file] \
+  -p [path to the wt crystallographic file] \
+  -a [path to alphafold folder] \
+  -l [name of the acpype docker image] \
+  -c [name of the workflow docker image] \
+  -w [path to the output folder] \
+  -n [number of simulations for each protein]</code></pre>
+
+        <p style="margin-top: 16px;">Example command (<code>-d</code> enables debug mode):</p>
+        <pre class="code-block"><code>python3 pythonScript/workflowmut.py \
+  -i test_data/1e2k/input_1e2k_ff99.txt \
+  -f test_data/1e2k/rcsb_pdb_1E2K.fasta \
+  -m test_data/1e2k/mutations_1e2k.txt \
+  -p test_data/1e2k/1e2k.pdb \
+  -a /home/t.pham1/alphafold \
+  -l acpype/acpype \
+  -c mpli \
+  -w /home/t.pham1/workspace/scripts/test_res \
+  -n 2 \
+  -d</code></pre>
+      </section>
+
+      <section class="card section-block">
+        <h2>Advanced configuration</h2>
+        <ul class="info-list">
+          <li>To modify the default MD simulation configuration, edit the GROMACS <code>.mdp</code> files in <code>pythonScript/data</code>.</li>
+          <li>To modify <code>gmx_MMPBSA</code> parameters, edit <code>pythonScript/data/mmpbsa.in</code>.</li>
+        </ul>
+      </section>
+
+      <section class="card section-block">
+        <h2>Output</h2>
+        <ul class="info-list">
+          <li>The output is generated in a folder named after the wild-type protein.</li>
+          <li>The summary file <code>PROMI_OUTPUT.txt</code> contains binding free energies for all simulations (wt and mutant), average binding free energies with respect to the relative variance threshold of 0.05, and the confidence of the prediction.</li>
+          <li>Detailed AlphaFold prediction and simulation results for each protein are stored in the corresponding subfolders.</li>
+        </ul>
+
+        <h3 style="margin: 20px 0 8px; color: #18324a;">Example output</h3>
+        <pre class="code-block"><code>Wt protein's binding free energy of 5 simulations
+-40.98
+-40.58
+-41.02
+-36.57
+-41.02
+
+Mutation Y56F binding free energy of 5 simulations
+-39.68
+-35.4
+-43.66
+-41.06
+-38.67
+
+Average binding free energy of WT: -40.034000000000006
+
+Average binding free energy of Y56F:-39.694
+    Delta G: 0.3400000000000034
+    Confidence: 0.5602495243669398</code></pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>ProMI &mdash; University of Pisa</p>
+      <p>Protein mutation impact on ligand affinity</p>
+    </div>
+  </footer>
+</body>
 </html>
-        
